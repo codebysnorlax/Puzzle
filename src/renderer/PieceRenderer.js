@@ -57,10 +57,13 @@ export class PieceRenderer {
 
     const settings = SettingsStore.getSettings();
     const chosenColor = settings.borderColor || '#64748b';
+    const isTransparent = settings.borderTransparent === true;
+    const strokeAlpha = isTransparent ? 0 : 0.6;
+    const strokeWidth = isTransparent ? 0 : 1.5;
 
     const border = new Graphics();
     border.rect(0, 0, piece.width, piece.height);
-    border.stroke({ width: 1.5, color: chosenColor, alpha: 0.6 });
+    border.stroke({ width: strokeWidth, color: chosenColor, alpha: strokeAlpha });
     container.addChild(border);
     container.borderGraphic = border;
 

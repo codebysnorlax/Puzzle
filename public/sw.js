@@ -1,4 +1,4 @@
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.68.0';
 const CACHE_NAME = `pixelcraft-pwa-v${APP_VERSION}`;
 const ASSETS_TO_CACHE = [
   './',
@@ -6,9 +6,11 @@ const ASSETS_TO_CACHE = [
   './manifest.webmanifest',
   './assets/audio/move.wav',
   './assets/audio/win.wav',
-  './assets/audio/showTost.wav',
-  './assets/avatar.png'
+  './assets/audio/showTost.wav'
 ];
+
+// External avatar — cached on first successful load (opaque cross-origin response)
+const AVATAR_URL = 'https://github.com/codebysnorlax.png';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -70,7 +72,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First for static media assets (images, audio, fonts, favicons)
+  // Skip service worker for cross-origin requests (e.g. GitHub avatar).
+  // Let the browser handle them natively so redirects work correctly.
+  if (url.origin !== self.location.origin) return;
+
+  // Cache-First for same-origin static media assets (images, audio, fonts, favicons)
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) return cachedResponse;
@@ -81,6 +87,9 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
         }
         return networkResponse;
+      }).catch(() => {
+        // Offline and not cached — return empty response gracefully
+        return new Response(null, { status: 204, statusText: 'Offline - asset unavailable' });
       });
     })
   );

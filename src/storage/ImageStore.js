@@ -191,8 +191,8 @@ export class ImageStore {
    * @returns {Promise<void>}
    */
   static async ensureAllCached(onProgress = null) {
-    // Already cached? Skip entirely.
-    if (localStorage.getItem(LS_KEY) === 'true') return;
+    // NOTE: We do NOT skip based on localStorage alone — IndexedDB can be cleared
+    // independently (browser storage pressure, reset button, etc.). Always verify.
 
     const total = BUILTIN_CATALOG.length;
     
@@ -210,6 +210,9 @@ export class ImageStore {
       if (onProgress) onProgress(total, total);
       return;
     }
+
+    // Clear the stale flag — some blobs are missing from IndexedDB
+    localStorage.removeItem(LS_KEY);
 
     let cachedCount = total - missing.length;
     if (onProgress) onProgress(cachedCount, total);
@@ -255,7 +258,10 @@ export class ImageStore {
       });
     }
 
-    localStorage.setItem(LS_KEY, 'true');
+    // Only mark as fully cached if every missing image was successfully stored
+    if (validResults.length === missing.length) {
+      localStorage.setItem(LS_KEY, 'true');
+    }
   }
 
   /**

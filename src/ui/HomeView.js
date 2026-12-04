@@ -141,7 +141,7 @@ export class HomeView {
         <div class="nav-inner">
           <div class="nav-left">
             <a href="https://www.instagram.com/nr_snorlax" target="_blank" rel="noopener noreferrer" class="nav-avatar" title="Follow @nr_snorlax on Instagram">
-              <img src="./assets/avatar.png" alt="nr_snorlax Instagram" />
+              <img src="https://github.com/codebysnorlax.png?size=48" alt="nr_snorlax Instagram" loading="eager" />
             </a>
             <span class="nav-brand">Puzzle</span>
 
