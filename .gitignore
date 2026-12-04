@@ -4,3 +4,6 @@ dist/
 .DS_Store
 plan.txt
 wrangler.toml
+.agent/
+.agents/
+
