@@ -39,14 +39,14 @@ export class PuzzleRenderer {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
     const shadow = new Graphics();
-    shadow.roundRect(boardLayout.x + 4, boardLayout.y + 4, boardLayout.width, boardLayout.height, 10);
-    shadow.fill({ color: 0x000000, alpha: isLight ? 0.08 : 0.45 });
+    shadow.roundRect(boardLayout.x, boardLayout.y + 4, boardLayout.width, boardLayout.height, 12);
+    shadow.fill({ color: isLight ? 0xd1c6bf : 0x191a1c, alpha: 1.0 });
 
     // Anti-cheat surface backdrop adapting to Light/Dark theme
     const boardBackdrop = new Graphics();
-    boardBackdrop.roundRect(boardLayout.x, boardLayout.y, boardLayout.width, boardLayout.height, 10);
-    boardBackdrop.fill({ color: isLight ? 0xffffff : 0x111827, alpha: 0.95 });
-    boardBackdrop.stroke({ width: 2, color: isLight ? 0xc0ccda : 0x374151, alpha: 0.8 });
+    boardBackdrop.roundRect(boardLayout.x, boardLayout.y, boardLayout.width, boardLayout.height, 12);
+    boardBackdrop.fill({ color: isLight ? 0xffffff : 0x27282a, alpha: 1.0 });
+    boardBackdrop.stroke({ width: 1, color: isLight ? 0xd1c6bf : 0x191a1c, alpha: 1.0 });
 
     // Subtle slot grid guidelines
     const gridLines = new Graphics();
@@ -63,7 +63,7 @@ export class PuzzleRenderer {
         );
       }
     }
-    gridLines.stroke({ width: 1, color: isLight ? 0x64748b : 0xffffff, alpha: isLight ? 0.35 : 0.08 });
+    gridLines.stroke({ width: 1, color: isLight ? 0xd1c6bf : 0x444547, alpha: isLight ? 0.65 : 0.35 });
 
     this.boardContainer.addChild(shadow);
     this.boardContainer.addChild(boardBackdrop);
@@ -87,7 +87,7 @@ export class PuzzleRenderer {
   updatePieceBorders() {
     const settings = SettingsStore.getSettings();
     const isTransparent = settings.borderTransparent === true;
-    const chosenColor = settings.borderColor || '#64748b';
+    const chosenColor = settings.borderColor || '#ab988c';
     const strokeAlpha = isTransparent ? 0 : 0.6;
     const strokeWidth = isTransparent ? 0 : 1.5;
 
@@ -108,7 +108,7 @@ export class PuzzleRenderer {
 
   highlightAllIncorrectPieces(pieceIds) {
     const settings = SettingsStore.getSettings();
-    const chosenColor = settings.borderColor || '#64748b';
+    const chosenColor = settings.borderColor || '#ab988c';
 
     const targets = [];
     pieceIds.forEach(id => {
@@ -150,7 +150,7 @@ export class PuzzleRenderer {
             border.clear();
             border.rect(0, 0, piece.width, piece.height);
             // Pure red border blinking clearly
-            border.stroke({ width: 3.0, color: 0xef4444, alpha: redAlpha });
+            border.stroke({ width: 3.0, color: 0xbb515e, alpha: redAlpha });
           }
         }
       });
@@ -187,7 +187,7 @@ export class PuzzleRenderer {
 
   playWaveLockingAnimation(onComplete) {
     const settings = SettingsStore.getSettings();
-    const chosenColor = settings.borderColor || '#64748b';
+    const chosenColor = settings.borderColor || '#ab988c';
 
     const pieces = Array.from(this.pieceSpritesMap.values());
     let maxDelay = 0;
@@ -355,7 +355,7 @@ export class PuzzleRenderer {
       const wormLength = P * 0.18; // 18% of perimeter
       const N = 20; // Segments per comet for smooth fading tail
 
-      const colors = [0x4285f4, 0xea4335, 0xfbbc05, 0x34a853]; // Google colors (Blue, Red, Yellow, Green)
+      const colors = [0xd1c3fe, 0xffc19b, 0xa1e0a9, 0x927dd0]; // Creem palette (Violet, Peach, Mint, Deep Violet)
 
       // Helper function to resolve coordinate along rectangle perimeter
       const getPointOnRect = (x, y, w, h, d) => {

@@ -121,7 +121,7 @@ export class GameView {
         <div class="puzzle-area-skeleton" id="puzzle-area-skeleton"></div>
 
         <!-- Small puzzle ID badge on bottom right -->
-        <div id="puzzle-id-badge" style="position: absolute; bottom: 10px; right: 10px; font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; z-index: 10; font-family: monospace; pointer-events: none; background: rgba(var(--modal-bg-rgb), 0.5); padding: 2px 6px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); display: none;"></div>
+        <div id="puzzle-id-badge" class="puzzle-id-badge" style="display: none;"></div>
 
         <!-- Non-Blocking Solved Action Bar is now handled dynamically as a premium toast notification -->
       </div>
@@ -271,7 +271,7 @@ export class GameView {
     if (badge) {
       badge.textContent = `✓${rating}`;
       badge.style.background = "var(--success)";
-      badge.style.color = "#ffffff";
+      badge.style.color = "#181614";
     }
 
     if (this.solvedToast) {
@@ -580,13 +580,15 @@ export class GameView {
     modal.className = "modal-overlay";
 
     modal.innerHTML = `
-      <div class="modal-content glass-card" style="max-width: 420px; padding: 1.25rem 0 0 0 !important; text-align: center; position: relative; transform: scale(0.9); opacity: 0; transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); background: rgba(var(--modal-bg-rgb), 0.45) !important; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-subtle); overflow: hidden;">
-        <button id="btn-close-ref-modal" style="position: absolute; top: 10px; right: 10px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <div style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin: 0 1.25rem 12px 1.25rem; text-transform: uppercase; letter-spacing: 0.05em; text-align: left;">Reference Image</div>
-        <div style="line-height: 0; width: 100%; border-top: 1px solid var(--border-subtle); overflow: hidden;">
-          <img src="${imageCanvas.toDataURL()}" style="width: 100%; max-height: 60vh; object-fit: contain; display: block;" />
+      <div class="modal-content reference-modal-card">
+        <div class="reference-modal-header">
+          <span class="reference-modal-eyebrow">Reference Image</span>
+          <button id="btn-close-ref-modal" class="btn btn-icon-sm btn-outline reference-modal-close" type="button" aria-label="Close reference image">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="reference-modal-body">
+          <img src="${imageCanvas.toDataURL()}" alt="Puzzle reference image" />
         </div>
       </div>
     `;
@@ -595,23 +597,13 @@ export class GameView {
 
     requestAnimationFrame(() => {
       modal.classList.add("active");
-      const content = modal.querySelector(".modal-content");
-      if (content) {
-        content.style.transform = "scale(1)";
-        content.style.opacity = "1";
-      }
     });
 
     const closeModal = () => {
-      const content = modal.querySelector(".modal-content");
-      if (content) {
-        content.style.transform = "scale(0.9)";
-        content.style.opacity = "0";
-      }
       modal.classList.remove("active");
       setTimeout(() => {
         if (modal.parentNode) modal.remove();
-      }, 250);
+      }, 180);
     };
 
     modal.addEventListener("click", (e) => {

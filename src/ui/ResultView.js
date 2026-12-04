@@ -15,29 +15,31 @@ export class ResultView {
     this.element.className = 'modal-overlay';
 
     this.element.innerHTML = `
-      <div class="modal-content glass-card rainbow" style="text-align: center; padding: 2rem;">
-        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
-        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Puzzle Solved!</h2>
-        <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Great job completing the puzzle!</p>
+      <div class="modal-content result-modal-card">
+        <div class="result-modal-banner">
+          <div class="result-modal-emoji" aria-hidden="true">🎉</div>
+          <h2 class="result-modal-title">Puzzle Solved!</h2>
+          <p class="result-modal-subtitle">Great job completing the puzzle!</p>
+        </div>
 
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
-          <div>
-            <div style="font-size: 0.75rem; color: var(--color-text-muted);">TIME</div>
-            <div id="result-time" style="font-size: 1.2rem; font-weight: 700; color: var(--color-primary);">00:00</div>
+        <div class="result-stats-grid">
+          <div class="result-stat">
+            <div class="result-stat-label">TIME</div>
+            <div id="result-time" class="result-stat-value">00:00</div>
           </div>
-          <div>
-            <div style="font-size: 0.75rem; color: var(--color-text-muted);">MOVES</div>
-            <div id="result-moves" style="font-size: 1.2rem; font-weight: 700; color: var(--color-secondary);">0</div>
+          <div class="result-stat">
+            <div class="result-stat-label">MOVES</div>
+            <div id="result-moves" class="result-stat-value">0</div>
           </div>
-          <div>
-            <div style="font-size: 0.75rem; color: var(--color-text-muted);">DISTANCE</div>
-            <div id="result-dist" style="font-size: 1.2rem; font-weight: 700; color: var(--color-accent);">0 px</div>
+          <div class="result-stat">
+            <div class="result-stat-label">DISTANCE</div>
+            <div id="result-dist" class="result-stat-value">0 px</div>
           </div>
         </div>
 
-        <div style="display: flex; gap: 1rem; justify-content: center;">
-          <button class="btn btn-secondary" id="btn-result-home">Choose Image</button>
-          <button class="btn btn-primary" id="btn-result-again">Play Again</button>
+        <div class="result-actions">
+          <button class="btn btn-outline" id="btn-result-home" type="button">Choose Image</button>
+          <button class="btn btn-accent" id="btn-result-again" type="button">Play Again</button>
         </div>
       </div>
     `;

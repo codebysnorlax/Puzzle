@@ -32,10 +32,10 @@ export class PieceRenderer {
     const origFrameX = Math.min(canvasW - frameW, piece.col * frameW);
     const origFrameY = Math.min(canvasH - frameH, piece.row * frameH);
 
-    // 0. Base dark slate background tile graphic ensuring piece tile is 100% visible
+    // 0. Base charcoal background tile graphic ensuring piece tile is 100% visible
     const bgTile = new Graphics();
     bgTile.rect(0, 0, piece.width, piece.height);
-    bgTile.fill({ color: 0x1e293b, alpha: 0.95 });
+    bgTile.fill({ color: 0x27282a, alpha: 0.95 });
     container.addChild(bgTile);
 
     // Normal Mode — Rectangular Tile
@@ -56,7 +56,7 @@ export class PieceRenderer {
     container.addChild(sprite);
 
     const settings = SettingsStore.getSettings();
-    const chosenColor = settings.borderColor || '#64748b';
+    const chosenColor = settings.borderColor || '#ab988c';
     const isTransparent = settings.borderTransparent === true;
     const strokeAlpha = isTransparent ? 0 : 0.6;
     const strokeWidth = isTransparent ? 0 : 1.5;

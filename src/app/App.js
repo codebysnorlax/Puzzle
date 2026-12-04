@@ -86,30 +86,17 @@ export class App {
     let banner = document.getElementById("pwa-update-banner");
     if (banner) return;
 
-    banner = document.createElement("div");
+    banner = document.createElement("aside");
     banner.id = "pwa-update-banner";
-    banner.className = "surface-card";
-    banner.style.cssText = `
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 9999;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--primary);
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.88rem;
-    `;
+    banner.className = "pwa-update-banner";
+    banner.setAttribute("aria-label", "Application update available");
 
     banner.innerHTML = `
-      <span>A new app version is ready!</span>
-      <button class="btn btn-primary" id="btn-update-reload" style="padding: 4px 12px; min-height: 32px; font-size: 0.8rem;">Update Now</button>
-      <button class="btn btn-icon" id="btn-update-dismiss" style="min-height: 32px; width: 32px;" title="Dismiss">&times;</button>
+      <span class="pwa-update-text">A new app version is ready!</span>
+      <div class="pwa-update-actions">
+        <button class="btn btn-sm btn-accent" id="btn-update-reload" type="button">Update Now</button>
+        <button class="btn btn-icon-sm btn-outline" id="btn-update-dismiss" type="button" title="Dismiss" aria-label="Dismiss update notification">&times;</button>
+      </div>
     `;
 
     document.body.appendChild(banner);

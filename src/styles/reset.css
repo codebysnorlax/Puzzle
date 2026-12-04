@@ -1,4 +1,4 @@
-/* Modern Responsive Reset */
+/* Modern Tactile Reset & Accessibility Foundations */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -10,15 +10,16 @@ html, body {
   width: 100%;
   overflow: hidden;
   font-family: var(--font-sans);
-  background-color: var(--bg-base);
-  color: var(--text-main);
+  background-color: var(--background);
+  color: var(--foreground);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button, input, select {
+button, input, select, textarea {
   font: inherit;
   color: inherit;
   background: none;
@@ -28,10 +29,43 @@ button, input, select {
 
 button {
   cursor: pointer;
-  min-height: var(--touch-target);
 }
 
 img, svg {
   display: block;
   max-width: 100%;
+}
+
+/* Focus Ring System */
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.focus-ring-inset:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* Reduced Motion Guarantee */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced Colors (Windows High Contrast) Support */
+@media (forced-colors: active) {
+  button, input, select, .surface-card, .marketing-card, .image-card {
+    border: 1px solid ButtonText;
+  }
 }

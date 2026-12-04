@@ -31,7 +31,7 @@ export class SettingsView {
     const canInstall = Boolean(this.app && this.app.deferredInstallPrompt);
 
     this.element = document.createElement("div");
-    this.element.className = "modal-overlay";
+    this.element.className = "modal-overlay settings-overlay";
 
     this.element.innerHTML = `
       <div class="modal-content surface-card settings-modal">
@@ -78,7 +78,7 @@ export class SettingsView {
             <div class="settings-field">
               <span>Border Color</span>
               <div class="settings-color-control">
-                <input type="color" id="setting-border-color" aria-label="Piece border color" value="${settings.borderColor && settings.borderColor !== 'transparent' ? settings.borderColor : '#64748b'}" />
+                <input type="color" id="setting-border-color" aria-label="Piece border color" value="${settings.borderColor && settings.borderColor !== 'transparent' ? settings.borderColor : '#ab988c'}" />
                 <label class="settings-inline-check" for="setting-border-transparent">
                   <input type="checkbox" id="setting-border-transparent" ${settings.borderTransparent ? "checked" : ""} />
                   Transparent
@@ -111,8 +111,8 @@ export class SettingsView {
               <div>Install App</div>
               <div>Offline play</div>
             </div>
-            <button class="btn-circular-install" id="btn-pwa-install-settings" type="button" aria-label="Install app" title="Install App">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <button class="btn btn-icon-lg btn-outline btn-circular-install" id="btn-pwa-install-settings" type="button" aria-label="Install app" title="Install App">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
@@ -122,10 +122,10 @@ export class SettingsView {
 
           <div class="settings-row settings-row-danger">
             <div class="settings-label">
-              <div style="color: #ef4444 !important;">Reset Database</div>
+              <div class="settings-danger-title">Reset Database</div>
               <div>Erase all data</div>
             </div>
-            <button class="btn btn-sm btn-danger settings-reset-button" id="btn-reset-db-settings" type="button">Reset</button>
+            <button class="btn btn-sm btn-destructive settings-reset-button" id="btn-reset-db-settings" type="button">Reset</button>
           </div>
 
           <div class="settings-info-card">
@@ -161,7 +161,7 @@ export class SettingsView {
         </div>
 
         <div class="settings-footer">
-          <button class="btn btn-primary settings-save-button" id="btn-save-settings" type="button">Save changes</button>
+          <button class="btn btn-lg btn-accent settings-save-button" id="btn-save-settings" type="button">Save changes</button>
         </div>
       </div>
     `;
@@ -263,7 +263,18 @@ export class SettingsView {
   }
 
   show() {
+    if (this._hideTimer) {
+      clearTimeout(this._hideTimer);
+      this._hideTimer = null;
+    }
     this.element.classList.add("active");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (this.element.classList.contains("active")) {
+          this.element.classList.add("is-open");
+        }
+      });
+    });
 
     // Sync input fields with latest settings to prevent reverting to defaults
     const settings = SettingsStore.getSettings();
@@ -275,14 +286,14 @@ export class SettingsView {
     if (assistantEl) assistantEl.checked = settings.assistantToasts !== false;
     
     const snapEl = this.element.querySelector("#setting-snap");
-    if (snapEl) snapEl.value = settings.snapSensitivity || "normal";
+    if (snapEl) snapEl.value = settings.snapSensitivity || "very-relaxed";
     
     const borderTransEl = this.element.querySelector("#setting-border-transparent");
     if (borderTransEl) borderTransEl.checked = settings.borderTransparent === true;
     
     const borderColorEl = this.element.querySelector("#setting-border-color");
     if (borderColorEl) {
-      borderColorEl.value = settings.borderColor && settings.borderColor !== 'transparent' ? settings.borderColor : '#64748b';
+      borderColorEl.value = settings.borderColor && settings.borderColor !== 'transparent' ? settings.borderColor : '#ab988c';
       borderColorEl.disabled = false;
     }
     
@@ -399,6 +410,13 @@ export class SettingsView {
   }
 
   hide() {
-    this.element.classList.remove("active");
+    this.element.classList.remove("is-open");
+    if (this._hideTimer) {
+      clearTimeout(this._hideTimer);
+    }
+    this._hideTimer = setTimeout(() => {
+      this.element.classList.remove("active");
+      this._hideTimer = null;
+    }, 220);
   }
 }

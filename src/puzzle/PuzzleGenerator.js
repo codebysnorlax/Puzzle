@@ -33,13 +33,11 @@ export class PuzzleGenerator {
     const padding = customPadding !== undefined ? customPadding : (viewportWidth < 640 ? 12 : 24);
     const imgAspect = imageWidth / imageHeight;
 
-    const topOffset = viewportWidth < 640 ? 84 : 96; // Height occupied by top bar + undo/redo bar
+    const topOffset = viewportWidth < 640 ? 92 : 104; // Height occupied by top HUD bar + undo/redo bar
     
     const availWidth = Math.max(160, viewportWidth - padding * 2);
-    // Deduct top offset to scale the board down in height and prevent header overlaps
-    const isPortrait = viewportHeight > viewportWidth;
-    const verticalDeduct = isPortrait ? topOffset : 40;
-    const availHeight = Math.max(160, viewportHeight - padding * 2 - verticalDeduct);
+    // Always reserve topOffset so the board never overlaps the top HUD or undo/redo bar
+    const availHeight = Math.max(160, viewportHeight - padding * 2 - topOffset);
 
     const boardWidth = imgAspect >= (availWidth / availHeight)
       ? availWidth
@@ -50,14 +48,9 @@ export class PuzzleGenerator {
 
     const boardX = Math.round((viewportWidth - boardWidth) / 2);
     
-    // Center the board vertically in the remaining space below the top offset
-    let boardY;
-    if (isPortrait) {
-      const remainingHeight = viewportHeight - topOffset;
-      boardY = Math.round(topOffset + (remainingHeight - boardHeight) / 2);
-    } else {
-      boardY = Math.round((viewportHeight - boardHeight) / 2);
-    }
+    // Center the board vertically in the remaining space below the top HUD offset
+    const remainingHeight = viewportHeight - topOffset;
+    const boardY = Math.round(topOffset + (remainingHeight - boardHeight) / 2);
 
     return {
       x: boardX,

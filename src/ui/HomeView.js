@@ -84,18 +84,18 @@ export class HomeView {
     ImageStore.ensureAllCached((curr, total) => {
       const countBadge = this.element.querySelector("#gallery-count-badge");
       if (countBadge && localStorage.getItem("puzzles_cached") !== "true") {
-        countBadge.classList.add("btn-shine");
+        countBadge.classList.add("is-pulsing");
         countBadge.textContent = `Caching Offline Puzzles (${curr}/${total})...`;
       }
     })
       .then(() => {
         const countBadge = this.element.querySelector("#gallery-count-badge");
-        if (countBadge) countBadge.classList.remove("btn-shine");
+        if (countBadge) countBadge.classList.remove("is-pulsing");
         this.refreshCatalog();
       })
       .catch((err) => {
         const countBadge = this.element.querySelector("#gallery-count-badge");
-        if (countBadge) countBadge.classList.remove("btn-shine");
+        if (countBadge) countBadge.classList.remove("is-pulsing");
         console.warn("[HomeView] Image caching error:", err);
       });
   }
@@ -193,7 +193,19 @@ export class HomeView {
       </nav>
 
       <main class="home-main-content">
-        <section class="flat-section">
+        <header class="home-hero-band">
+          <div class="creem-container home-hero-inner">
+            <span class="home-hero-eyebrow">Offline-First Jigsaw Studio</span>
+            <h1 class="home-hero-title">CHOOSE A PUZZLE</h1>
+          </div>
+          <div class="marketing-wave home-hero-wave" aria-hidden="true">
+            <svg viewBox="0 0 1900 70" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0,32 C320,68 640,0 950,36 C1260,70 1580,8 1900,34 L1900,70 L0,70 Z" />
+            </svg>
+          </div>
+        </header>
+
+        <section class="flat-section creem-container">
           <div class="gallery-header-row">
             <div class="gallery-tabs" data-active-tab="${this.activeTab}">
               <div class="gallery-tab-btn active" id="gallery-tab-library">Library</div>
@@ -270,8 +282,8 @@ export class HomeView {
               ${status ? `
                 <div class="image-card-status-badge" title="${status === 'completed' ? 'Finished' : status === 'started' ? 'In Progress' : 'Unfinished'}">
                   <svg width="18" height="14" viewBox="0 0 22 14" fill="none">
-                    <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === 'completed' || status === 'started' ? '#38bdf8' : '#94a3b8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === 'completed' ? '#38bdf8' : '#94a3b8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === 'completed' ? 'var(--success-text)' : status === 'started' ? 'var(--info-text)' : 'var(--muted-icon)'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === 'completed' ? 'var(--success-text)' : 'var(--muted-icon)'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
               ` : ""}
@@ -337,8 +349,8 @@ export class HomeView {
               ${status ? `
                 <div class="image-card-status-badge" title="${status === 'completed' ? 'Finished' : status === 'started' ? 'In Progress' : 'Unfinished'}">
                   <svg width="18" height="14" viewBox="0 0 22 14" fill="none">
-                    <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === 'completed' || status === 'started' ? '#38bdf8' : '#94a3b8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === 'completed' ? '#38bdf8' : '#94a3b8'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === 'completed' ? 'var(--success-text)' : status === 'started' ? 'var(--info-text)' : 'var(--muted-icon)'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === 'completed' ? 'var(--success-text)' : 'var(--muted-icon)'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </div>
               ` : ""}
@@ -435,8 +447,8 @@ export class HomeView {
                   : "Unfinished"
             }">
               <svg width="18" height="14" viewBox="0 0 22 14" fill="none">
-                <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === "completed" || status === "started" ? "#38bdf8" : "#94a3b8"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === "completed" ? "#38bdf8" : "#94a3b8"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1.5 7.5L5.5 11.5L13.5 2.5" stroke="${status === "completed" ? "var(--success-text)" : status === "started" ? "var(--info-text)" : "var(--muted-icon)"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8.5 7.5L12.5 11.5L20.5 2.5" stroke="${status === "completed" ? "var(--success-text)" : "var(--muted-icon)"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
           `
@@ -525,7 +537,7 @@ export class HomeView {
 
     const countBadge = this.element.querySelector("#gallery-count-badge");
     if (countBadge) {
-      countBadge.classList.add("btn-shine");
+      countBadge.classList.add("is-pulsing");
       countBadge.textContent = `Uploading ${files.length} images...`;
     }
 
@@ -555,7 +567,7 @@ export class HomeView {
     }
 
     if (countBadge) {
-      countBadge.classList.remove("btn-shine");
+      countBadge.classList.remove("is-pulsing");
     }
 
     if (successCount > 0) {

@@ -20,7 +20,7 @@ export class PixiApp {
    */
   getThemeBackgroundColor(theme = null) {
     const activeTheme = theme || document.documentElement.getAttribute('data-theme') || 'dark';
-    return activeTheme === 'light' ? 0xf1f5f9 : 0x0f172a;
+    return activeTheme === 'light' ? 0xf8f4f1 : 0x222324;
   }
 
   /**
