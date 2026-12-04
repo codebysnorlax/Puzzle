@@ -1,4 +1,4 @@
-const APP_VERSION = '1.68.0';
+const APP_VERSION = '2.3.0';
 const CACHE_NAME = `pixelcraft-pwa-v${APP_VERSION}`;
 const ASSETS_TO_CACHE = [
   './',

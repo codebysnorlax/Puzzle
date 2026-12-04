@@ -199,8 +199,8 @@ export class HomeView {
             <h1 class="home-hero-title">CHOOSE A PUZZLE</h1>
           </div>
           <div class="marketing-wave home-hero-wave" aria-hidden="true">
-            <svg viewBox="0 0 1900 70" preserveAspectRatio="none" fill="currentColor">
-              <path d="M0,32 C320,68 640,0 950,36 C1260,70 1580,8 1900,34 L1900,70 L0,70 Z" />
+            <svg viewBox="0 0 1900 84" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0,18 C70,18 90,64 155,64 C220,64 235,20 310,20 C375,20 390,46 445,46 C500,46 520,16 595,16 C665,16 685,74 760,74 C835,74 855,18 935,18 C1005,18 1025,56 1090,56 C1155,56 1175,16 1255,16 C1325,16 1345,70 1415,70 C1485,70 1505,20 1585,20 C1650,20 1665,52 1725,52 C1785,52 1810,18 1900,18 L1900,84 L0,84 Z" />
             </svg>
           </div>
         </header>

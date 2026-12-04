@@ -1,7 +1,7 @@
 /**
  * AppVersion — Centralized Versioning & App Metadata Configuration
  */
-export const APP_VERSION = '1.58.0';
+export const APP_VERSION = '2.3.0';
 export const APP_NAME = 'Puzzle';
 export const BUILD_DATE = '2026-08-14';
 
